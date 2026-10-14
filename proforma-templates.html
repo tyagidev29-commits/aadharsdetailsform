@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aadhaar Performa - Blank and Filled</title>
+    <style>
+      :root {
+        --page-width: 560px;
+        --page-height: 676px;
+        --ink: #111827;
+        --muted: #4b5563;
+        --border: #d9dde3;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #eef1f4;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        padding: 24px;
+        min-width: 1200px;
+      }
+
+      .wrapper {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin: 0 0 20px;
+        text-align: center;
+        color: #173d71;
+        font-size: 32px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 560px));
+        gap: 18px;
+        justify-content: center;
+        align-items: start;
+        width: max-content;
+        margin: 0 auto;
+      }
+
+      .page-box {
+        width: 100%;
+        max-width: 560px;
+      }
+
+      .label {
+        display: block;
+        text-align: center;
+        font-size: 18px;
+        font-weight: 700;
+        color: #173d71;
+        margin-bottom: 12px;
+        letter-spacing: 0.03em;
+      }
+
+      .performa-page {
+        position: relative;
+        width: 100%;
+        max-width: var(--page-width);
+        aspect-ratio: 658 / 794;
+        height: auto;
+        background: white;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0,0,0,.08);
+      }
+
+      .template {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: contain;
+      }
+
+      .pf-field {
+        position: absolute;
+        z-index: 2;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.25;
+        letter-spacing: 0.15px;
+        white-space: pre-wrap;
+      }
+
+      .pf-name {
+        left: 17.9%;
+        top: 25.6%;
+        width: 49%;
+        font-size: clamp(16px, 2vw, 22px);
+        font-weight: 700;
+      }
+
+      .pf-address {
+        left: 17.6%;
+        top: 31.5%;
+        width: 45.6%;
+        font-size: clamp(9px, 1.2vw, 13px);
+        font-weight: 500;
+        line-height: 1.45;
+      }
+
+      .pf-aadhaar {
+        left: 22.8%;
+        top: 50.4%;
+        width: 30%;
+        font-size: clamp(16px, 2.3vw, 23px);
+        font-weight: 700;
+        letter-spacing: 1.5px;
+      }
+
+      .pf-dob {
+        left: 18.2%;
+        top: 56.9%;
+        width: 22%;
+        font-size: clamp(11px, 1.2vw, 15px);
+        font-weight: 700;
+      }
+
+      .pf-gender {
+        left: 18.2%;
+        top: 60.2%;
+        width: 22%;
+        font-size: clamp(11px, 1.2vw, 15px);
+        font-weight: 700;
+      }
+
+      .blank .pf-field {
+        color: rgba(17, 24, 39, 0.18);
+      }
+
+      .filled .pf-field {
+        color: var(--ink);
+      }
+
+      .filled .enrolment {
+        left: 22.8%;
+        top: 22.7%;
+        font-size: clamp(10px, 1.1vw, 14px);
+        font-weight: 700;
+        color: #111827;
+      }
+
+      .filled .to-label {
+        left: 18.2%;
+        top: 29.6%;
+        font-size: clamp(12px, 1.5vw, 16px);
+        color: #111827;
+      }
+
+      .filled .name {
+        left: 18.2%;
+        top: 32.9%;
+        width: 39%;
+        font-size: clamp(15px, 2vw, 19px);
+        font-weight: 700;
+        color: #111827;
+      }
+
+      .filled .address {
+        left: 18.2%;
+        top: 37.3%;
+        width: 44%;
+        font-size: clamp(9px, 1.3vw, 12.8px);
+        line-height: 1.45;
+        color: #111827;
+      }
+
+      .filled .mobile {
+        left: 18.2%;
+        top: 54.1%;
+        font-size: clamp(11px, 1.4vw, 14px);
+        color: #111827;
+      }
+
+      .filled .aadhaar-strip {
+        left: 18.2%;
+        top: 74.9%;
+        width: 45%;
+        font-size: clamp(15px, 2.2vw, 20px);
+        font-weight: 700;
+        color: #111827;
+      }
+
+      .filled .vid {
+        left: 17.8%;
+        top: 79.4%;
+        font-size: clamp(11px, 1.3vw, 14px);
+        font-weight: 700;
+        color: #111827;
+      }
+
+      .filled .info-box {
+        left: 60.2%;
+        top: 19.5%;
+        width: 33%;
+        font-size: clamp(9px, 1.1vw, 11px);
+        line-height: 1.35;
+        color: #111827;
+      }
+
+      .filled .info-box strong {
+        font-weight: 700;
+      }
+
+      .filled .right-name {
+        left: 71.3%;
+        top: 76.7%;
+        width: 24%;
+        font-size: clamp(9px, 1.1vw, 12px);
+        line-height: 1.35;
+      }
+
+      .filled .right-address {
+        left: 71.3%;
+        top: 80.6%;
+        width: 24%;
+        font-size: clamp(8px, 1vw, 11px);
+        line-height: 1.35;
+      }
+
+      .filled .right-aadhaar {
+        left: 71.3%;
+        top: 90.8%;
+        font-size: clamp(11px, 1.2vw, 14px);
+        font-weight: 700;
+      }
+
+      .filled .right-vid {
+        left: 71.3%;
+        top: 93.1%;
+        font-size: clamp(9px, 1.1vw, 12px);
+        font-weight: 700;
+      }
+
+      .info {
+        margin-top: 16px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .print-btn {
+        display: inline-block;
+        margin: 18px auto 0;
+        padding: 12px 18px;
+        background: #173d71;
+        color: white;
+        border: 0;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      @media (max-width: 1160px) {
+        .grid { grid-template-columns: repeat(2, minmax(0, 560px)); }
+      }
+
+      @media print {
+        body {
+          background: white;
+          padding: 0;
+        }
+
+        .info, .print-btn, h1 {
+          display: none !important;
+        }
+
+        .wrapper {
+          max-width: none;
+        }
+
+        .grid {
+          display: block;
+        }
+
+        .page-box {
+          max-width: none;
+          margin: 0 auto 18px;
+        }
+
+        .performa-page {
+          page-break-inside: avoid;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <h1>Aadhaar Performa</h1>
+
+      <div class="grid">
+        <div class="page-box blank">
+          <span class="label">Blank Performa</span>
+          <div class="performa-page">
+            <img class="template" src="./proforma.png" alt="Blank Aadhaar performa template" />
+            <span class="pf-field pf-name">&nbsp;</span>
+            <span class="pf-field pf-address">&nbsp;</span>
+            <span class="pf-field pf-aadhaar">&nbsp;</span>
+            <span class="pf-field pf-dob">&nbsp;</span>
+            <span class="pf-field pf-gender">&nbsp;</span>
+          </div>
+        </div>
+
+        <div class="page-box filled">
+          <span class="label">Filled Performa</span>
+          <div class="performa-page">
+            <img class="template" src="./proforma.png" alt="Filled Aadhaar performa template" />
+            <span class="pf-field enrolment">Enrollment No.: 0000/00344/98223</span>
+            <span class="pf-field to-label">To</span>
+            <span class="pf-field name">Dev Tyagi</span>
+            <span class="pf-field address">House No. 34, Shanti Nagar,<br>VTC: Vijay Nagar,<br>PO: Ghaziabad City,<br>District: Ghaziabad,<br>State: Uttar Pradesh,<br>PIN Code: 201009</span>
+            <span class="pf-field mobile">Mobile: 9876543210</span>
+            <span class="pf-field aadhaar-strip">5474 8053 5312</span>
+            <span class="pf-field vid">VID : 9107 2767 0398 0965</span>
+            <span class="pf-field info-box"><strong>आधार क्रमांक / Your Aadhaar No. :</strong><br>5474 8053 5312<br><br><strong>VID :</strong> 9107 2767 0398 0965</span>
+            <span class="pf-field right-name">Name: Dev Tyagi</span>
+            <span class="pf-field right-address">Address: House No. 34, Shanti Nagar, Vijay Nagar, Ghaziabad City, District: Ghaziabad, State: Uttar Pradesh, PIN Code: 201009</span>
+            <span class="pf-field right-aadhaar">5474 8053 5312</span>
+            <span class="pf-field right-vid">VID : 9107 2767 0398 0965</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info">Open this page in browser and print or save as PDF.</div>
+      <div style="text-align:center;">
+        <button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </body>
+</html>
